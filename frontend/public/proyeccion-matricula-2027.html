@@ -54,8 +54,10 @@
     align-items: center;
     margin-bottom: 18px;
   }
-  .logo.con-imagen { border: 0; background: transparent; }
-  .logo.con-imagen img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+  .logo.con-imagen { border: 0; background: transparent; width: auto; height: auto; border-radius: 0; display: block; }
+  .logo.con-imagen img { height: 118px; width: auto; max-width: none; display: block; }
+  @media (max-width: 720px) { .logo.con-imagen img { height: 80px; } }
+  @media print { .logo.con-imagen img { height: 90px; } }
   .logo {
     width: 92px; height: 92px; border-radius: 50%;
     border: 3px dashed var(--ocre);
