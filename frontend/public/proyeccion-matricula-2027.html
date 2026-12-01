@@ -54,6 +54,8 @@
     align-items: center;
     margin-bottom: 18px;
   }
+  .logo.con-imagen { border: 0; background: transparent; }
+  .logo.con-imagen img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
   .logo {
     width: 92px; height: 92px; border-radius: 50%;
     border: 3px dashed var(--ocre);
@@ -448,7 +450,10 @@ const DATOS = {
     daneInstitucion: '119137000293',
     municipio: 'Caldono', departamento: 'Cauca', zona: 'Rural', jornada: 'Mañana',
     modelo: 'Etnoeducación', ips: 'AIC – Asociación Indígena del Cauca',
-    fechaCorte: '01 de diciembre de 2026', anioProyectado: 2027
+    fechaCorte: '01 de diciembre de 2026', anioProyectado: 2027,
+    // Logo: copie la imagen junto a este archivo con este nombre (PNG, JPG o SVG cuadrado).
+    // Si no existe, se muestra el círculo «Logo institucional».
+    logo: 'logo-sede.png'
   },
   // Etiquetas de grado (índice = código de grado SIMAT 0..11)
   grados: ['Transición', 'Primero', 'Segundo', 'Tercero', 'Cuarto', 'Quinto', 'Sexto', 'Séptimo', 'Octavo', 'Noveno', 'Décimo', 'Once'],
@@ -519,6 +524,19 @@ const C = { // colores (deben coincidir con :root)
   verde: '#3d6b35', verdeClaro: '#9cc28c', ocre: '#b8801f', terracota: '#a9482a',
   azul: '#1d3a5c', azulClaro: '#8fa6c2', ambar: '#d9a23c', gris: '#cfc8b8', texto: '#4f5661'
 };
+
+/* ---------- Logo institucional ---------- */
+if (DATOS.ficha.logo) {
+  const img = new Image();
+  img.onload = () => document.querySelectorAll('.logo').forEach(el => {
+    el.classList.add('con-imagen');
+    el.setAttribute('aria-label', `Logo del ${DATOS.ficha.sede}`);
+    el.innerHTML = '';
+    el.appendChild(img.cloneNode());
+  });
+  img.alt = '';
+  img.src = DATOS.ficha.logo;
+}
 
 /* ---------- Ficha técnica ---------- */
 const icono = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${d}</svg>`;
@@ -814,6 +832,8 @@ GUÍA DE USO — cómo actualizar el tablero con un nuevo corte
    contados en las columnas GENERO, ETNIA, EPS, TIPO DE SANGRE y BARRIO
    del corte SIMAT. veredasSinDato = filas con BARRIO vacío.
 6. ficha: datos fijos de la sede (DANE, fecha de corte, año proyectado).
+   Logo: guarde la imagen como «logo-sede.png» en frontend/public/ (la misma
+   carpeta de este archivo) o cambie el nombre en ficha.logo.
 7. notas: observaciones que aparecen en el pie; borrar las que ya no apliquen.
 8. Guardar y abrir el archivo en el navegador (doble clic).
    - «Pantalla completa»: modo presentación para proyector 16:9.
