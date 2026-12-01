@@ -335,7 +335,7 @@
       <div class="tabla-scroll" style="margin-top:16px">
         <table aria-describedby="s4">
           <caption>Resultado por grado: quién continúa en 2027</caption>
-          <thead><tr><th scope="col">Grado 2026</th><th scope="col">Matrícula</th><th scope="col">Promovidos</th><th scope="col">Repitentes</th><th scope="col">Egresados</th><th scope="col">Retiros / traslados</th></tr></thead>
+          <thead><tr><th scope="col">Grado 2026</th><th scope="col">Matrícula</th><th scope="col">Promovidos</th><th scope="col">Repitentes</th><th scope="col">Egresados</th><th scope="col">No continúan</th></tr></thead>
           <tbody id="tMovimientos"></tbody>
           <tfoot id="fMovimientos"></tfoot>
         </table>
@@ -428,7 +428,7 @@
         <span><i style="background:var(--verde)"></i> Proyección 2027 / crecimiento</span>
         <span><i style="background:var(--ambar)"></i> Disminución</span>
         <span><i style="background:var(--ocre)"></i> Fichas firmadas</span>
-        <span><i style="background:var(--terracota)"></i> Retiros / traslados</span>
+        <span><i style="background:var(--terracota)"></i> No continúan</span>
       </div>
       <div>Datos construidos a partir del corte del 01 de diciembre y proyecciones de matrícula reportadas por la sede. Cifras preliminares sujetas a verificación en SIMAT.</div>
       <ul class="notas" id="notas"></ul>
@@ -465,9 +465,9 @@ const DATOS = {
 
   // Resultado de fin de año por grado (documento de aprobados y reprobados;
   // grados 10 y 11 según reporte de la sede). En grado 11 los aprobados son egresados.
-  aprobados:  [3, 6, 10, 4, 5, 6, 17, 6, 7, 6, 8, 6],
-  repitentes: [0, 0, 1, 0, 3, 0, 3, 0, 1, 1, 0, 2],
-  retiros:    [1, 2, 0, 1, 0, 2, 0, 1, 0, 0, 0, 0], // movilidad / traslado o "no existe"
+  aprobados:  [3, 6, 10, 4, 5, 6, 16, 6, 7, 6, 8, 6],
+  repitentes: [0, 0, 1, 0, 3, 0, 4, 0, 1, 1, 0, 2], // incluye 1 con resultado PENDIENTE en Sexto
+  retiros:    [1, 2, 0, 1, 0, 2, 0, 1, 0, 0, 0, 0], // no continúan en la sede (columna «continuidad» = NO)
 
   // Proyección 2027 por grado reportada por la sede
   proyectado: [6, 6, 9, 14, 10, 10, 11, 20, 9, 9, 8, 12],
@@ -494,7 +494,7 @@ const DATOS = {
     'En SIMAT los 16 estudiantes de grados 10 y 11 figuran en la sede CEFIC Kwe Sx Uma Kiwe (DANE 219137001502); se cuentan aquí porque pertenecen a la oferta de la sede.',
     'Género real del corte: 51 % femenino y 49 % masculino (no 60/40).',
     'Los estudiantes que continúan se cuentan como matriculados (renovación automática salvo aviso de traslado o retiro del acudiente), con un margen de al menos 5 que podrían no continuar. Se asume que las 6 fichas firmadas son de estudiantes nuevos.',
-    'Repitentes: 11 en total (9 en grados 0 a 9 y 2 en grado 11). Retiros: 7 (4 por movilidad/traslado y 3 registrados como «no existe»).',
+    'Formato de aprobados y reprobados actualizado: 12 repitentes (10 en grados 0 a 9, uno de ellos con resultado pendiente, y 2 en grado 11). No continúan 7: 4 «no existe», 1 por traslado y 2 que, aunque tienen resultado, el formato marca sin continuidad.',
     'Los campos EPS, tipo de sangre, etnia y vereda tienen registros vacíos o mal digitados en SIMAT; conviene depurarlos antes del cargue 2027.'
   ]
 };
@@ -566,7 +566,7 @@ barF.setAttribute('aria-valuenow', pct(T.matriculados, T.proyectado, 0));
 
 document.getElementById('txtRectificacion').innerHTML =
   `<b>Cifras rectificadas con el documento de aprobados y reprobados.</b> De los ${T.actual} estudiantes actuales, ` +
-  `<b>${T.continuan} continúan</b> en 2027 (${T.promovidos} promovidos + ${T.repitentes} repitentes), ${egresados} egresan y ${T.retiros} se retiran o trasladan. ` +
+  `<b>${T.continuan} continúan</b> en 2027 (${T.promovidos} promovidos + ${T.repitentes} repitentes), ${egresados} egresan y ${T.retiros} no continúan. ` +
   `Los que continúan quedan <b>matriculados automáticamente</b>, salvo que el acudiente avise traslado o retiro; como la sede no obliga a permanecer, ` +
   `se reserva un <b>margen de ${T.margen}</b> que podrían no continuar. Para llegar a los ${T.proyectado} proyectados se necesitan ${T.nuevos} estudiantes nuevos ` +
   `(${T.firmadas} ya firmaron ficha). <b>Proyección: ${T.conservador} a ${T.proyectado} estudiantes.</b>`;
@@ -608,7 +608,7 @@ document.getElementById('movimientos').innerHTML = `
   <div class="mov promovidos"><div class="icono" aria-hidden="true">⬆️</div><div class="cifra">${T.promovidos}</div>
     <div class="titulo">Promovidos</div><p>Incluye ${promo10} de grado 10 → 11 (${pct(promo10, DATOS.actual[G - 2], 0)} % de promoción).</p></div>
   <div class="mov retiros"><div class="icono" aria-hidden="true">↪️</div><div class="cifra">${T.retiros}</div>
-    <div class="titulo">Retiros y traslados</div><p>Movilidad/traslado o estudiantes que ya no asisten.</p></div>`;
+    <div class="titulo">No continúan</div><p>Traslados, estudiantes que ya no asisten o que no seguirán en la sede.</p></div>`;
 
 document.getElementById('tMovimientos').innerHTML = DATOS.grados.map((n, g) => `
   <tr><th scope="row" style="text-align:left;font-weight:600">${n}</th><td>${DATOS.actual[g]}</td>

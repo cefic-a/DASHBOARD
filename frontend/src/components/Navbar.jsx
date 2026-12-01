@@ -1,4 +1,5 @@
-import { Menu, School, LogOut } from 'lucide-react';
+import { Menu, LogOut } from 'lucide-react';
+import { LOGO_URL } from '../config';
 
 const Navbar = ({ onToggleSidebar, onLogout }) => {
   return (
@@ -11,7 +12,7 @@ const Navbar = ({ onToggleSidebar, onLogout }) => {
         >
           <Menu size={24} className="text-gray-600" />
         </button>
-        <School className="text-indigo-600" size={28} />
+        <img src={LOGO_URL} alt="Logo de la sede" className="h-10 w-auto" />
         <span className="text-lg font-semibold text-gray-800 hidden sm:inline">
           Dashboard Directivo
         </span>

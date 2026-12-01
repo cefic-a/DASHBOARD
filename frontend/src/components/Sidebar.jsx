@@ -1,5 +1,6 @@
 import { Users, BarChart3, Trash2, Menu, UserCheck, GraduationCap } from 'lucide-react';
 import { useState } from 'react';
+import { LOGO_URL } from '../config';
 
 const Sidebar = ({ activeTab, setActiveTab, collapsed }) => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -21,7 +22,12 @@ const Sidebar = ({ activeTab, setActiveTab, collapsed }) => {
       <div className={`fixed md:relative z-40 h-full bg-white shadow-lg transition-all duration-300 ${sidebarWidth} ${isMobileOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0`}>
         <div className="flex flex-col h-full">
           <div className={`p-5 border-b ${collapsed ? 'text-center' : ''}`}>
-            {!collapsed ? <><h1 className="text-xl font-bold text-indigo-700">CEFIC LA ESTRELLA IKH TUKH KIWE</h1><p className="text-xs text-gray-500">Gestión de estudiantes</p></> : <h1 className="text-xl font-bold text-indigo-700">E</h1>}
+            {!collapsed ? (
+              <div className="flex items-center gap-3">
+                <img src={LOGO_URL} alt="" className="h-16 w-auto flex-none" />
+                <div><h1 className="text-base font-bold text-indigo-700 leading-tight">CEFIC LA ESTRELLA IKH TUKH KIWE</h1><p className="text-xs text-gray-500">Gestión de estudiantes</p></div>
+              </div>
+            ) : <img src={LOGO_URL} alt="CEFIC La Estrella" className="h-10 w-auto mx-auto" />}
           </div>
           <nav className="flex-1 p-2 space-y-2">
             {menuItems.map((item) => (
