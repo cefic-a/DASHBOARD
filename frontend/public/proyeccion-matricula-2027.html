@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyección de Matrícula 2027 · CFI Ikh Tukh Kiwe La Estrella</title>
+<meta name="description" content="Tablero de proyección de matrícula 2027 del Centro de Formación Integral Ikh Tukh Kiwe La Estrella (Caldono, Cauca).">
+<style>
+  :root {
+    --verde: #3d6b35;        /* verde tierra */
+    --verde-claro: #e3eedc;
+    --ocre: #b8801f;         /* ocre */
+    --ocre-claro: #f6ead2;
+    --terracota: #a9482a;    /* terracota */
+    --terracota-claro: #f5e1d8;
+    --azul: #1d3a5c;         /* azul profundo */
+    --azul-claro: #dfe7f1;
+    --ambar: #c98a12;        /* disminución: ámbar suave, no rojo */
+    --ambar-claro: #fbefd3;
+    --fondo: #f5f2ea;
+    --tarjeta: #ffffff;
+    --texto: #1f2328;
+    --texto-suave: #4f5661;  /* contraste AA sobre blanco y fondo */
+    --borde: #e4ded1;
+    --sombra: 0 2px 6px rgba(40, 32, 20, .06), 0 8px 24px rgba(40, 32, 20, .07);
+    --radio: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 16px; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Franja decorativa inspirada en tejidos: rombos alternos */
+  .tejido {
+    height: 10px;
+    background:
+      linear-gradient(135deg, var(--terracota) 25%, transparent 25%) 0 0/20px 20px,
+      linear-gradient(225deg, var(--ocre) 25%, transparent 25%) 0 0/20px 20px,
+      linear-gradient(315deg, var(--verde) 25%, transparent 25%) 0 0/20px 20px,
+      linear-gradient(45deg, var(--azul) 25%, transparent 25%) 0 0/20px 20px;
+  }
+  .contenedor { max-width: 1840px; margin: 0 auto; padding: 24px 32px 40px; }
+
+  /* ---------- Encabezado ---------- */
+  header.encabezado {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .logo {
+    width: 92px; height: 92px; border-radius: 50%;
+    border: 3px dashed var(--ocre);
+    display: grid; place-items: center;
+    color: var(--texto-suave); font-size: .72rem; text-align: center; line-height: 1.15;
+    background: var(--tarjeta);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 3.2vw, 3.2rem);
+    letter-spacing: .02em;
+    color: var(--azul);
+    font-weight: 800;
+  }
+  h1 span { color: var(--terracota); }
+  .subtitulo { margin: 4px 0 0; font-size: clamp(1rem, 1.5vw, 1.45rem); color: var(--verde); font-weight: 600; }
+  .institucion { margin: 2px 0 0; font-size: .9rem; color: var(--texto-suave); }
+  .acciones { display: flex; gap: 10px; }
+  button.boton {
+    font: inherit; font-weight: 600; font-size: .92rem;
+    border: 0; border-radius: 12px; padding: 10px 16px; cursor: pointer;
+    background: var(--azul); color: #fff;
+    display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: var(--sombra);
+  }
+  button.boton.secundario { background: var(--tarjeta); color: var(--azul); border: 1px solid var(--borde); }
+  button.boton:focus-visible { outline: 3px solid var(--ocre); outline-offset: 2px; }
+
+  .ficha {
+    display: flex; flex-wrap: wrap; gap: 10px 22px;
+    background: var(--azul); color: #fff;
+    border-radius: var(--radio); padding: 14px 22px;
+    box-shadow: var(--sombra);
+    margin-bottom: 22px;
+    font-size: .9rem;
+  }
+  .ficha div { display: flex; align-items: center; gap: 8px; }
+  .ficha svg { width: 20px; height: 20px; flex: none; color: #f1c97a; }
+  .ficha b { color: #f1c97a; font-weight: 600; }
+
+  /* ---------- Rejilla y tarjetas ---------- */
+  .rejilla { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+  .tarjeta {
+    background: var(--tarjeta);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 20px 22px;
+    border: 1px solid var(--borde);
+    min-width: 0;
+    break-inside: avoid;
+  }
+  .tarjeta h2 {
+    margin: 0 0 4px; font-size: 1.18rem; color: var(--azul);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .tarjeta h2 .num {
+    background: var(--ocre-claro); color: var(--ocre); font-size: .8rem;
+    border-radius: 999px; padding: 2px 9px; font-weight: 700;
+  }
+  .tarjeta .ayuda { margin: 0 0 14px; color: var(--texto-suave); font-size: .88rem; }
+  .c-12 { grid-column: span 12; } .c-8 { grid-column: span 8; } .c-7 { grid-column: span 7; }
+  .c-6 { grid-column: span 6; } .c-5 { grid-column: span 5; } .c-4 { grid-column: span 4; }
+  .c-3 { grid-column: span 3; }
+
+  /* ---------- KPI ---------- */
+  .kpi { position: relative; overflow: hidden; padding: 22px 24px; }
+  .kpi::after {
+    content: ""; position: absolute; right: -30px; top: -30px; width: 120px; height: 120px;
+    border-radius: 50%; opacity: .12; background: currentColor;
+  }
+  .kpi .etiqueta { font-size: .95rem; color: var(--texto-suave); font-weight: 600; }
+  .kpi .valor { font-size: clamp(2.6rem, 4.2vw, 4.4rem); font-weight: 800; line-height: 1.05; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  .kpi .detalle { font-size: .92rem; color: var(--texto-suave); }
+  .kpi.azul { color: var(--azul); } .kpi.verde { color: var(--verde); }
+  .kpi.terracota { color: var(--terracota); } .kpi.ocre { color: var(--ocre); }
+  .kpi .valor small { font-size: .38em; font-weight: 700; }
+  .progreso { height: 10px; background: var(--ocre-claro); border-radius: 99px; overflow: hidden; margin: 10px 0 6px; }
+  .progreso span { display: block; height: 100%; background: var(--ocre); width: 0; transition: width 1.6s ease; border-radius: 99px; }
+
+  .aviso {
+    grid-column: span 12;
+    display: flex; gap: 14px; align-items: flex-start;
+    background: var(--verde-claro); border: 1px solid #c7dbbd;
+    border-radius: var(--radio); padding: 14px 18px; font-size: .95rem;
+  }
+  .aviso svg { width: 24px; height: 24px; color: var(--verde); flex: none; margin-top: 1px; }
+  .aviso b { color: var(--verde); }
+
+  /* ---------- Gráficos ---------- */
+  .grafico { position: relative; width: 100%; }
+  .grafico.alto { height: 400px; } .grafico.medio { height: 300px; } .grafico.bajo { height: 200px; }
+  .grafico.dona { height: 240px; }
+  .tarjeta.flex { display: flex; flex-direction: column; }
+  .tarjeta.flex .grafico.estirar { flex: 1; min-height: 400px; }
+  canvas { max-width: 100%; }
+
+  /* ---------- Tablas ---------- */
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-size: .85rem; color: var(--texto-suave); padding-bottom: 6px; }
+  th, td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--borde); }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { background: #f3efe5; color: var(--azul); font-weight: 700; position: sticky; top: 0; }
+  tfoot td { font-weight: 800; background: #f3efe5; color: var(--azul); border-bottom: 0; }
+  tr.sube td, tr.sube th { background: var(--verde-claro); }
+  tr.baja td, tr.baja th { background: var(--ambar-claro); }
+  .pill { display: inline-block; min-width: 3.2em; text-align: center; border-radius: 999px; padding: 1px 8px; font-weight: 700; }
+  .pill.sube { background: #cfe3c4; color: #24511e; }
+  .pill.baja { background: #f6dfac; color: #6e4a00; }
+  .pill.igual { background: #ebe7de; color: var(--texto-suave); }
+
+  /* ---------- Movimientos ---------- */
+  .movimientos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .mov { border-radius: 14px; padding: 16px; border: 1px solid var(--borde); background: #fcfbf7; }
+  .mov .icono { font-size: 1.7rem; line-height: 1; }
+  .mov .cifra { font-size: 2.3rem; font-weight: 800; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .mov .titulo { font-weight: 700; color: var(--azul); }
+  .mov p { margin: 6px 0 0; font-size: .86rem; color: var(--texto-suave); }
+  .mov.egresados { border-top: 5px solid var(--azul); } .mov.egresados .cifra { color: var(--azul); }
+  .mov.repitentes { border-top: 5px solid var(--ambar); } .mov.repitentes .cifra { color: #8a5d00; }
+  .mov.promovidos { border-top: 5px solid var(--verde); } .mov.promovidos .cifra { color: var(--verde); }
+  .mov.retiros { border-top: 5px solid var(--terracota); } .mov.retiros .cifra { color: var(--terracota); }
+
+  /* ---------- Composición ---------- */
+  .barras-mini { display: grid; gap: 9px; }
+  .barra-mini { display: grid; grid-template-columns: minmax(90px, 38%) 1fr auto; gap: 10px; align-items: center; font-size: .9rem; }
+  .barra-mini .pista { height: 14px; background: #efebe1; border-radius: 99px; overflow: hidden; }
+  .barra-mini .pista span { display: block; height: 100%; width: 0; border-radius: 99px; transition: width 1.4s ease; }
+  .barra-mini .n { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: right; }
+  .gran-cifra { font-size: 2.6rem; font-weight: 800; color: var(--verde); line-height: 1; }
+
+  /* ---------- Veredas ---------- */
+  .nube { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
+  .vereda {
+    border-radius: 999px; padding: 6px 14px; font-weight: 700;
+    display: inline-flex; align-items: baseline; gap: 8px;
+  }
+  .vereda small { font-weight: 600; opacity: .85; }
+
+  /* ---------- Pie ---------- */
+  footer.pie {
+    margin-top: 22px;
+    display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center;
+    background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio);
+    box-shadow: var(--sombra); padding: 18px 22px; font-size: .88rem; color: var(--texto-suave);
+  }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 6px; }
+  .leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .leyenda i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .notas { margin: 8px 0 0; padding-left: 18px; }
+  .notas li { margin: 2px 0; }
+
+  /* ---------- Modo presentación ---------- */
+  body.presentacion .contenedor { max-width: none; padding: 18px 26px; }
+  body.presentacion html, body.presentacion { font-size: 17px; }
+  body.presentacion .ocultar-presentacion { display: none !important; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1280px) {
+    .c-3 { grid-column: span 6; } .c-4 { grid-column: span 6; }
+    .c-5, .c-7, .c-8 { grid-column: span 12; }
+    .movimientos { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .contenedor { padding: 16px; }
+    header.encabezado { grid-template-columns: 1fr; text-align: left; }
+    .logo { width: 64px; height: 64px; font-size: .6rem; }
+    .acciones { justify-content: flex-start; }
+    .rejilla { gap: 14px; }
+    .c-3, .c-4, .c-6 { grid-column: span 12; }
+    .movimientos { grid-template-columns: 1fr; }
+    .grafico.alto { height: 340px; }
+    footer.pie { grid-template-columns: 1fr; }
+    .tabla-scroll { overflow-x: auto; }
+    th, td { padding: 6px 7px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .progreso span, .barra-mini .pista span { transition: none; }
+  }
+
+  /* ---------- Impresión A3 horizontal ---------- */
+  @page { size: A3 landscape; margin: 9mm; }
+  @media print {
+    body { background: #fff; font-size: 11.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .contenedor { max-width: none; padding: 0; }
+    .acciones, .no-imprimir { display: none !important; }
+    .tarjeta, .ficha, footer.pie { box-shadow: none; }
+    .rejilla { gap: 10px; }
+    .tarjeta { padding: 12px 14px; page-break-inside: avoid; break-inside: avoid; }
+    .salto { break-before: page; }
+    .grafico.alto { height: 300px; } .grafico.medio { height: 230px; } .grafico.dona { height: 190px; }
+    .tarjeta.flex .grafico.estirar { min-height: 300px; }
+    /* En papel siempre se usa la distribución de escritorio */
+    .c-3 { grid-column: span 3; } .c-4 { grid-column: span 4; } .c-5 { grid-column: span 5; }
+    .c-6 { grid-column: span 6; } .c-7 { grid-column: span 7; } .c-8 { grid-column: span 8; }
+    .movimientos { grid-template-columns: repeat(4, 1fr); }
+    header.encabezado { grid-template-columns: auto 1fr; }
+    footer.pie { grid-template-columns: auto 1fr auto; }
+    .tabla-scroll { overflow: visible; }
+    canvas { max-width: 100% !important; height: auto; }
+    .kpi .valor { font-size: 3rem; }
+    thead th { position: static; }
+  }
+</style>
+</head>
+<body>
+<div class="tejido" aria-hidden="true"></div>
+<div class="contenedor">
+
+  <!-- ================= 1. ENCABEZADO ================= -->
+  <header class="encabezado">
+    <div class="logo" role="img" aria-label="Espacio reservado para el logo institucional">Logo<br>institucional</div>
+    <div>
+      <h1>PROYECCIÓN DE MATRÍCULA <span>2027</span></h1>
+      <p class="subtitulo">Centro de Formación Integral Ikh Tukh Kiwe La Estrella</p>
+      <p class="institucion" id="txtInstitucion"></p>
+    </div>
+    <div class="acciones">
+      <button class="boton secundario" type="button" onclick="window.print()" aria-label="Imprimir tablero en A3 horizontal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Imprimir
+      </button>
+      <button class="boton" type="button" id="btnPresentacion" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        <span>Pantalla completa</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="ficha" aria-label="Ficha técnica" id="ficha"></section>
+
+  <main class="rejilla">
+
+    <!-- ================= 2. KPI ================= -->
+    <article class="tarjeta kpi azul c-3" aria-labelledby="k1">
+      <div class="etiqueta" id="k1">Matrícula actual (corte)</div>
+      <div class="valor"><span class="contador" data-valor="actual">0</span> <small>est.</small></div>
+      <div class="detalle" id="kpiActualDet"></div>
+    </article>
+    <article class="tarjeta kpi verde c-3" aria-labelledby="k2">
+      <div class="etiqueta" id="k2">Proyección 2027</div>
+      <div class="valor"><span class="contador" data-valor="proyectado">0</span> <small>est.</small></div>
+      <div class="detalle" id="kpiProyDet"></div>
+    </article>
+    <article class="tarjeta kpi terracota c-3" aria-labelledby="k3">
+      <div class="etiqueta" id="k3">Variación</div>
+      <div class="valor">+<span class="contador" data-valor="variacion">0</span> <small id="kpiVarPct"></small></div>
+      <div class="detalle" id="kpiVarDet"></div>
+    </article>
+    <article class="tarjeta kpi ocre c-3" aria-labelledby="k4">
+      <div class="etiqueta" id="k4">Matriculados 2027</div>
+      <div class="valor"><span class="contador" data-valor="matriculados">0</span> <small id="kpiFirmPct"></small></div>
+      <div class="progreso" role="progressbar" aria-label="Avance de la matrícula 2027 frente a la meta del 100 %" aria-valuemin="0" aria-valuemax="100" id="barFirmadas"><span></span></div>
+      <div class="detalle" id="kpiFirmDet"></div>
+    </article>
+
+    <div class="aviso" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+      <div id="txtRectificacion"></div>
+    </div>
+
+    <!-- ================= 3. ESTADO ACTUAL ================= -->
+    <section class="tarjeta flex c-5" aria-labelledby="s3">
+      <h2 id="s3"><span class="num">1</span> Estado actual por grado</h2>
+      <p class="ayuda" id="ayudaActual"></p>
+      <div class="grafico estirar">
+        <canvas id="gActual" role="img" aria-label="Gráfico de barras horizontales con la matrícula actual por grado"></canvas>
+      </div>
+    </section>
+
+    <!-- ================= 4. MOVIMIENTOS ================= -->
+    <section class="tarjeta c-7" aria-labelledby="s4">
+      <h2 id="s4"><span class="num">2</span> Movimientos de fin de año</h2>
+      <p class="ayuda">Según el formato de aprobados y reprobados 2026 (grados 0 a 9) y el reporte de la sede (grados 10 y 11).</p>
+      <div class="movimientos" id="movimientos"></div>
+      <div class="tabla-scroll" style="margin-top:16px">
+        <table aria-describedby="s4">
+          <caption>Resultado por grado: quién continúa en 2027</caption>
+          <thead><tr><th scope="col">Grado 2026</th><th scope="col">Matrícula</th><th scope="col">Promovidos</th><th scope="col">Repitentes</th><th scope="col">Egresados</th><th scope="col">Retiros / traslados</th></tr></thead>
+          <tbody id="tMovimientos"></tbody>
+          <tfoot id="fMovimientos"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= 5. PROYECCIÓN POR GRADO ================= -->
+    <section class="tarjeta c-12 salto" aria-labelledby="s5">
+      <h2 id="s5"><span class="num">3</span> PROYECCIÓN 2027 POR GRADO</h2>
+      <p class="ayuda">Comparación entre la matrícula actual (2026) y la proyectada (2027). En verde los grados que más crecen; en ámbar los que disminuyen.</p>
+      <div class="rejilla">
+        <div class="c-7">
+          <div class="grafico alto">
+            <canvas id="gProyeccion" role="img" aria-label="Gráfico de barras dobles: matrícula actual 2026 frente a proyectada 2027 por grado"></canvas>
+          </div>
+        </div>
+        <div class="c-5 tabla-scroll">
+          <table>
+            <caption>Tabla comparativa. «Continúan» = promovidos del grado anterior + repitentes del mismo grado; «Nuevos» = cupos que deben cubrirse con estudiantes nuevos.</caption>
+            <thead><tr><th scope="col">Grado</th><th scope="col">Actual 2026</th><th scope="col">Continúan</th><th scope="col">Nuevos</th><th scope="col">Proyectado 2027</th><th scope="col">Diferencia</th></tr></thead>
+            <tbody id="tProyeccion"></tbody>
+            <tfoot id="fProyeccion"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. ORIGEN DE LA PROYECCIÓN ================= -->
+    <section class="tarjeta c-6" aria-labelledby="s6">
+      <h2 id="s6"><span class="num">4</span> Origen de la proyección</h2>
+      <p class="ayuda">Estado de la matrícula 2027. Los estudiantes actuales que continúan se renuevan automáticamente.</p>
+      <div class="rejilla" style="align-items:center">
+        <div class="c-6"><div class="grafico dona"><canvas id="gOrigen" role="img" aria-label="Gráfico de dona: matrícula renovada automáticamente, fichas nuevas firmadas y cupos por matricular"></canvas></div></div>
+        <div class="c-6">
+          <div class="barras-mini" id="leyendaOrigen"></div>
+          <p style="font-size:.92rem;margin:14px 0 0" id="txtOrigen"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tarjeta c-6" aria-labelledby="s6b">
+      <h2 id="s6b"><span class="num">5</span> ¿De dónde salen los 124 cupos?</h2>
+      <p class="ayuda">Calculado con el documento de aprobados y reprobados.</p>
+      <div class="rejilla" style="align-items:center">
+        <div class="c-6"><div class="grafico dona"><canvas id="gContinuidad" role="img" aria-label="Gráfico de dona: estudiantes que continúan frente a estudiantes nuevos requeridos"></canvas></div></div>
+        <div class="c-6">
+          <div class="barras-mini" id="leyendaContinuidad"></div>
+          <p style="font-size:.92rem;margin:14px 0 0" id="txtContinuidad"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. COMPOSICIÓN ================= -->
+    <section class="tarjeta c-3" aria-labelledby="s7a">
+      <h2 id="s7a"><span class="num">6</span> Género</h2>
+      <p class="ayuda">Matrícula actual</p>
+      <div class="barras-mini" id="cGenero"></div>
+    </section>
+    <section class="tarjeta c-3" aria-labelledby="s7b">
+      <h2 id="s7b"><span class="num">7</span> Modelo y pueblo</h2>
+      <p class="ayuda">Modelo educativo</p>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px"><span class="gran-cifra">100 %</span><b style="color:var(--verde)">Etnoeducación</b></div>
+      <div class="barras-mini" id="cEtnia"></div>
+    </section>
+    <section class="tarjeta c-3" aria-labelledby="s7c">
+      <h2 id="s7c"><span class="num">8</span> Afiliación en salud</h2>
+      <p class="ayuda">EPS registrada en SIMAT</p>
+      <div class="barras-mini" id="cEps"></div>
+    </section>
+    <section class="tarjeta c-3" aria-labelledby="s7d">
+      <h2 id="s7d"><span class="num">9</span> Tipo de sangre</h2>
+      <p class="ayuda">Registrado en SIMAT</p>
+      <div class="barras-mini" id="cSangre"></div>
+    </section>
+
+    <!-- ================= 8. VEREDAS ================= -->
+    <section class="tarjeta c-12" aria-labelledby="s8">
+      <h2 id="s8"><span class="num">10</span> Veredas de procedencia</h2>
+      <p class="ayuda">Tamaño y color según el número de estudiantes (campo barrio/vereda en SIMAT).</p>
+      <div class="nube" id="veredas" role="list"></div>
+    </section>
+  </main>
+
+  <!-- ================= 9. PIE ================= -->
+  <footer class="pie">
+    <div class="logo" role="img" aria-label="Espacio reservado para el logo institucional">Logo<br>institucional</div>
+    <div>
+      <div class="leyenda" aria-label="Leyenda de colores">
+        <span><i style="background:var(--azul)"></i> Matrícula actual 2026</span>
+        <span><i style="background:var(--verde)"></i> Proyección 2027 / crecimiento</span>
+        <span><i style="background:var(--ambar)"></i> Disminución</span>
+        <span><i style="background:var(--ocre)"></i> Fichas firmadas</span>
+        <span><i style="background:var(--terracota)"></i> Retiros / traslados</span>
+      </div>
+      <div>Datos construidos a partir del corte del 01 de diciembre y proyecciones de matrícula reportadas por la sede. Cifras preliminares sujetas a verificación en SIMAT.</div>
+      <ul class="notas" id="notas"></ul>
+    </div>
+    <div style="text-align:right"><b style="color:var(--azul)">Generado:</b><br>diciembre 2026</div>
+  </footer>
+</div>
+<div class="tejido" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+/* =====================================================================
+   DATOS — editar SOLO este bloque cuando llegue un nuevo corte.
+   (Ver la guía de uso al final del archivo.)
+   ===================================================================== */
+const DATOS = {
+  ficha: {
+    sede: 'Centro de Formación Integral Ikh Tukh Kiwe La Estrella',
+    daneSede: '219137800006',
+    institucion: 'I.E. Instituto Educativo de Formación Intercultural Comunitario Kwesx Uma Kiwe – INFIKUK',
+    daneInstitucion: '119137000293',
+    municipio: 'Caldono', departamento: 'Cauca', zona: 'Rural', jornada: 'Mañana',
+    modelo: 'Etnoeducación', ips: 'AIC – Asociación Indígena del Cauca',
+    fechaCorte: '01 de diciembre de 2026', anioProyectado: 2027
+  },
+  // Etiquetas de grado (índice = código de grado SIMAT 0..11)
+  grados: ['Transición', 'Primero', 'Segundo', 'Tercero', 'Cuarto', 'Quinto', 'Sexto', 'Séptimo', 'Octavo', 'Noveno', 'Décimo', 'Once'],
+
+  // Matrícula actual por grado (corte SIMAT)
+  actual:     [4, 8, 11, 5, 8, 8, 20, 7, 8, 7, 8, 8],
+
+  // Resultado de fin de año por grado (documento de aprobados y reprobados;
+  // grados 10 y 11 según reporte de la sede). En grado 11 los aprobados son egresados.
+  aprobados:  [3, 6, 10, 4, 5, 6, 17, 6, 7, 6, 8, 6],
+  repitentes: [0, 0, 1, 0, 3, 0, 3, 0, 1, 1, 0, 2],
+  retiros:    [1, 2, 0, 1, 0, 2, 0, 1, 0, 0, 0, 0], // movilidad / traslado o "no existe"
+
+  // Proyección 2027 por grado reportada por la sede
+  proyectado: [6, 6, 9, 14, 10, 10, 11, 20, 9, 9, 8, 12],
+
+  // Matrícula 2027. Los estudiantes que continúan (promovidos + repitentes)
+  // quedan matriculados AUTOMÁTICAMENTE, salvo que el acudiente avise traslado o retiro.
+  fichasFirmadas: 6,       // fichas firmadas de estudiantes NUEVOS
+  margenNoContinuan: 5,    // estudiantes actuales que podrían no continuar (la sede no obliga a permanecer)
+
+  // Composición de la matrícula actual (SIMAT)
+  genero: [['Femenino', 52], ['Masculino', 50]],
+  etnia: [['Páez (Nasa)', 61], ['Guambiano (Misak)', 1], ['No aplica', 24], ['Sin dato válido', 16]],
+  eps: [['AIC', 59], ['ASMET Salud', 3], ['Cajanal EPS', 1], ['Emssanar EPS', 1], ['Dusakawi EPSI', 1], ['Caprecom EPS', 1], ['Sin dato', 36]],
+  sangre: [['O+', 56], ['A+', 3], ['B+', 1], ['Sin dato', 42]],
+  veredas: [['La Laguna', 25], ['La Estrella', 15], ['La Laguna Siberia', 8], ['Las Mercedes', 4], ['Caldono', 4],
+            ['Ind. La Laguna', 3], ['El Centro_Apadrinado', 3], ['Pioya', 3], ['Pueblo Nuevo', 2], ['La Llanada', 1],
+            ['Siberia', 1], ['Loma Larga', 1], ['Guaico Alizal', 1], ['Loma del Carmen', 1], ['La Venta', 1],
+            ['El Darién', 1], ['El Porvenir', 1], ['Farallones', 1]],
+  veredasSinDato: 26,
+
+  // Notas de verificación que se muestran en el pie
+  notas: [
+    'Código DANE de la sede según SIMAT: 219137800006 (municipio de Caldono). El dato 219138000000 no coincide con el corte.',
+    'En SIMAT los 16 estudiantes de grados 10 y 11 figuran en la sede CEFIC Kwe Sx Uma Kiwe (DANE 219137001502); se cuentan aquí porque pertenecen a la oferta de la sede.',
+    'Género real del corte: 51 % femenino y 49 % masculino (no 60/40).',
+    'Los estudiantes que continúan se cuentan como matriculados (renovación automática salvo aviso de traslado o retiro del acudiente), con un margen de al menos 5 que podrían no continuar. Se asume que las 6 fichas firmadas son de estudiantes nuevos.',
+    'Repitentes: 11 en total (9 en grados 0 a 9 y 2 en grado 11). Retiros: 7 (4 por movilidad/traslado y 3 registrados como «no existe»).',
+    'Los campos EPS, tipo de sangre, etnia y vereda tienen registros vacíos o mal digitados en SIMAT; conviene depurarlos antes del cargue 2027.'
+  ]
+};
+
+/* =====================================================================
+   CÁLCULOS (no editar)
+   ===================================================================== */
+const suma = a => a.reduce((x, y) => x + y, 0);
+const fmt = n => n.toLocaleString('es-CO');
+const pct = (a, b, d = 1) => b ? (a / b * 100).toFixed(d).replace('.', ',') : '0';
+const G = DATOS.grados.length;
+const egresados = DATOS.aprobados[G - 1];
+const promovidos = DATOS.aprobados.slice(0, G - 1);              // pasan al grado siguiente
+const continuan = DATOS.grados.map((_, g) => (g > 0 ? promovidos[g - 1] : 0) + DATOS.repitentes[g]);
+const nuevos = DATOS.proyectado.map((p, g) => p - continuan[g]);
+const T = {
+  actual: suma(DATOS.actual), proyectado: suma(DATOS.proyectado),
+  promovidos: suma(promovidos), repitentes: suma(DATOS.repitentes), retiros: suma(DATOS.retiros),
+  continuan: suma(continuan), nuevos: suma(nuevos)
+};
+T.variacion = T.proyectado - T.actual;
+T.firmadas = DATOS.fichasFirmadas;
+T.margen = DATOS.margenNoContinuan;
+T.matriculados = T.continuan + T.firmadas;         // renovados automáticamente + fichas nuevas
+T.porMatricular = Math.max(0, T.proyectado - T.matriculados);
+T.conservador = T.proyectado - T.margen;            // escenario si no continúan los del margen
+
+const C = { // colores (deben coincidir con :root)
+  verde: '#3d6b35', verdeClaro: '#9cc28c', ocre: '#b8801f', terracota: '#a9482a',
+  azul: '#1d3a5c', azulClaro: '#8fa6c2', ambar: '#d9a23c', gris: '#cfc8b8', texto: '#4f5661'
+};
+
+/* ---------- Ficha técnica ---------- */
+const icono = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${d}</svg>`;
+const F = DATOS.ficha;
+document.getElementById('txtInstitucion').textContent = `${F.institucion} · DANE institución ${F.daneInstitucion}`;
+document.getElementById('ficha').innerHTML = [
+  [icono('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/>'), 'Código DANE sede:', F.daneSede],
+  [icono('<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>'), 'Ubicación:', `${F.municipio}, ${F.departamento} · Zona ${F.zona}`],
+  [icono('<circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3"/>'), 'Jornada:', F.jornada],
+  [icono('<path d="M2 7l10-5 10 5-10 5z"/><path d="M6 9v6c3 2 9 2 12 0V9"/>'), 'Modelo:', F.modelo],
+  [icono('<path d="M12 21C6 17 3 13 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 4-3 8-9 12z"/>'), 'IPS:', F.ips],
+  [icono('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>'), 'Fecha de corte:', F.fechaCorte],
+  [icono('<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>'), 'Año proyectado:', F.anioProyectado]
+].map(([i, t, v]) => `<div>${i}<span><b>${t}</b> ${v}</span></div>`).join('');
+
+/* ---------- KPI ---------- */
+document.getElementById('kpiActualDet').textContent = `Estudiantes matriculados en SIMAT · ${G} grados`;
+document.getElementById('kpiProyDet').innerHTML = `Rango <b>${T.conservador}–${T.proyectado}</b> · margen de ${T.margen} que podrían no continuar`;
+document.getElementById('kpiVarPct').textContent = `(+${pct(T.variacion, T.actual)} %)`;
+document.getElementById('kpiVarDet').textContent = `estudiantes más que el corte actual · +${T.conservador - T.actual} en el escenario conservador`;
+document.getElementById('kpiFirmPct').textContent = `de ${T.proyectado}`;
+document.getElementById('kpiFirmDet').innerHTML = `${T.continuan} renovados automáticamente + ${T.firmadas} fichas nuevas · ${pct(T.matriculados, T.proyectado)} % de la meta · <b>${fmt(T.porMatricular)}</b> por matricular`;
+const barF = document.getElementById('barFirmadas');
+barF.setAttribute('aria-valuenow', pct(T.matriculados, T.proyectado, 0));
+
+document.getElementById('txtRectificacion').innerHTML =
+  `<b>Cifras rectificadas con el documento de aprobados y reprobados.</b> De los ${T.actual} estudiantes actuales, ` +
+  `<b>${T.continuan} continúan</b> en 2027 (${T.promovidos} promovidos + ${T.repitentes} repitentes), ${egresados} egresan y ${T.retiros} se retiran o trasladan. ` +
+  `Los que continúan quedan <b>matriculados automáticamente</b>, salvo que el acudiente avise traslado o retiro; como la sede no obliga a permanecer, ` +
+  `se reserva un <b>margen de ${T.margen}</b> que podrían no continuar. Para llegar a los ${T.proyectado} proyectados se necesitan ${T.nuevos} estudiantes nuevos ` +
+  `(${T.firmadas} ya firmaron ficha). <b>Proyección: ${T.conservador} a ${T.proyectado} estudiantes.</b>`;
+
+/* Contadores ascendentes */
+function animarContadores() {
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.contador').forEach(el => {
+    const fin = T[el.dataset.valor];
+    if (reducir) { el.textContent = fmt(fin); return; }
+    const t0 = performance.now(), dur = 1400;
+    const paso = t => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(Math.round(fin * e));
+      if (k < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  });
+  setTimeout(() => {
+    barF.querySelector('span').style.width = `${Math.min(100, T.matriculados / T.proyectado * 100)}%`;
+    document.querySelectorAll('.barra-mini .pista span').forEach(s => s.style.width = s.dataset.w);
+  }, 150);
+}
+
+/* ---------- Estado actual ---------- */
+document.getElementById('ayudaActual').textContent =
+  (() => {
+    const max = Math.max(...DATOS.actual), g = DATOS.actual.indexOf(max);
+    return `Corte SIMAT · Total actual: ${T.actual} estudiantes. ${DATOS.grados[g]} es el grado más numeroso (${max}).`;
+  })();
+
+/* ---------- Movimientos ---------- */
+const promo10 = DATOS.aprobados[G - 2];
+document.getElementById('movimientos').innerHTML = `
+  <div class="mov egresados"><div class="icono" aria-hidden="true">🎓</div><div class="cifra">${egresados}</div>
+    <div class="titulo">Egresados 2026</div><p>Estudiantes de grado 11 que se gradúan.</p></div>
+  <div class="mov repitentes"><div class="icono" aria-hidden="true">🔁</div><div class="cifra">${T.repitentes}</div>
+    <div class="titulo">Repitentes</div><p>${T.repitentes - DATOS.repitentes[G - 1]} en grados 0 a 9 y ${DATOS.repitentes[G - 1]} en grado 11.</p></div>
+  <div class="mov promovidos"><div class="icono" aria-hidden="true">⬆️</div><div class="cifra">${T.promovidos}</div>
+    <div class="titulo">Promovidos</div><p>Incluye ${promo10} de grado 10 → 11 (${pct(promo10, DATOS.actual[G - 2], 0)} % de promoción).</p></div>
+  <div class="mov retiros"><div class="icono" aria-hidden="true">↪️</div><div class="cifra">${T.retiros}</div>
+    <div class="titulo">Retiros y traslados</div><p>Movilidad/traslado o estudiantes que ya no asisten.</p></div>`;
+
+document.getElementById('tMovimientos').innerHTML = DATOS.grados.map((n, g) => `
+  <tr><th scope="row" style="text-align:left;font-weight:600">${n}</th><td>${DATOS.actual[g]}</td>
+  <td>${g < G - 1 ? DATOS.aprobados[g] : '—'}</td><td>${DATOS.repitentes[g] || '—'}</td>
+  <td>${g === G - 1 ? egresados : '—'}</td><td>${DATOS.retiros[g] || '—'}</td></tr>`).join('');
+document.getElementById('fMovimientos').innerHTML =
+  `<tr><td>Total</td><td>${T.actual}</td><td>${T.promovidos}</td><td>${T.repitentes}</td><td>${egresados}</td><td>${T.retiros}</td></tr>`;
+
+/* ---------- Proyección por grado ---------- */
+const difs = DATOS.proyectado.map((p, g) => p - DATOS.actual[g]);
+const topSube = difs.map((d, g) => [d, g]).filter(([d]) => d > 0).sort((a, b) => b[0] - a[0]).slice(0, 3).map(([, g]) => g);
+const claseFila = g => topSube.includes(g) ? 'sube' : (difs[g] < 0 ? 'baja' : '');
+const pill = d => `<span class="pill ${d > 0 ? 'sube' : d < 0 ? 'baja' : 'igual'}">${d > 0 ? '+' : ''}${d}</span>`;
+document.getElementById('tProyeccion').innerHTML = DATOS.grados.map((n, g) => `
+  <tr class="${claseFila(g)}"><th scope="row" style="text-align:left;font-weight:600">${n}</th>
+  <td>${DATOS.actual[g]}</td><td>${continuan[g]}</td><td>${nuevos[g]}</td>
+  <td><b>${DATOS.proyectado[g]}</b></td><td>${pill(difs[g])}</td></tr>`).join('');
+document.getElementById('fProyeccion').innerHTML =
+  `<tr><td>TOTAL</td><td>${T.actual}</td><td>${T.continuan}</td><td>${T.nuevos}</td><td>${T.proyectado}</td><td>${pill(T.variacion)}</td></tr>` +
+  `<tr style="font-weight:600"><td style="font-weight:600">Escenario conservador (−${T.margen} que no continúan)</td><td>${T.actual}</td>` +
+  `<td>${T.continuan - T.margen}</td><td>${T.nuevos}</td><td>${T.conservador}</td><td>${pill(T.conservador - T.actual)}</td></tr>`;
+
+/* ---------- Origen y continuidad (leyendas) ---------- */
+const filaMini = (label, n, total, color) => `
+  <div class="barra-mini"><span>${label}</span>
+  <span class="pista"><span data-w="${total ? n / total * 100 : 0}%" style="background:${color}"></span></span>
+  <span class="n">${fmt(n)} · ${pct(n, total)} %</span></div>`;
+document.getElementById('leyendaOrigen').innerHTML =
+  filaMini('🔄 Renovación automática', T.continuan, T.proyectado, C.verde) +
+  filaMini('✅ Ficha nueva firmada', T.firmadas, T.proyectado, C.ocre) +
+  filaMini('🟡 Por matricular (intención)', T.porMatricular, T.proyectado, C.verdeClaro);
+document.getElementById('txtOrigen').textContent =
+  `${T.matriculados} de los ${T.proyectado} cupos ya cuentan como matriculados: ${T.continuan} estudiantes actuales que se renuevan solos ` +
+  `y ${T.firmadas} fichas nuevas. Como la sede no obliga a permanecer, se toma un margen de al menos ${T.margen} que podrían no continuar ` +
+  `(entre ${T.matriculados - T.margen} y ${T.matriculados} matriculados). El reto es convertir las ${T.porMatricular} intenciones restantes en matrículas efectivas antes del inicio del calendario escolar.`;
+document.getElementById('leyendaContinuidad').innerHTML =
+  filaMini('Promovidos que continúan', T.continuan - T.repitentes, T.proyectado, C.verde) +
+  filaMini('Repitentes', T.repitentes, T.proyectado, C.ambar) +
+  filaMini('Nuevos por vincular', T.nuevos, T.proyectado, C.azulClaro);
+document.getElementById('txtContinuidad').textContent =
+  `${T.continuan} de los ${T.proyectado} cupos ya están cubiertos por estudiantes actuales de la sede. ` +
+  `Los ${T.nuevos} restantes dependen de nuevos ingresos, sobre todo en ` +
+  nuevos.map((n, g) => [n, g]).sort((a, b) => b[0] - a[0]).slice(0, 3)
+    .map(([n, g]) => `${DATOS.grados[g]} (${n})`).join(', ').replace(/, ([^,]*)$/, ' y $1') + '.';
+
+/* ---------- Composición ---------- */
+const listaMini = (id, datos, colores) => {
+  const total = suma(datos.map(d => d[1]));
+  document.getElementById(id).innerHTML = datos.map(([l, n], i) => filaMini(l, n, total, colores[i % colores.length])).join('');
+};
+listaMini('cGenero', DATOS.genero, [C.terracota, C.azul]);
+listaMini('cEtnia', DATOS.etnia, [C.verde, C.ocre, C.gris, '#e3ddd0']);
+listaMini('cEps', DATOS.eps, [C.verde, C.ocre, C.terracota, C.azul, C.azulClaro, C.ambar, C.gris]);
+listaMini('cSangre', DATOS.sangre, [C.terracota, C.ocre, C.azul, C.gris]);
+
+/* ---------- Veredas ---------- */
+const maxV = Math.max(...DATOS.veredas.map(v => v[1]));
+const paleta = [['#1d3a5c', '#fff'], ['#3d6b35', '#fff'], ['#a9482a', '#fff'], ['#f6ead2', '#6e4a00'], ['#e3eedc', '#24511e']];
+document.getElementById('veredas').innerHTML = DATOS.veredas.map(([n, c]) => {
+  const k = c / maxV;
+  const [bg, fg] = k > .6 ? paleta[0] : k > .3 ? paleta[1] : c >= 3 ? paleta[2] : c >= 2 ? paleta[3] : paleta[4];
+  const size = (0.85 + k * 1.15).toFixed(2);
+  return `<span class="vereda" role="listitem" style="background:${bg};color:${fg};font-size:${size}rem">${n} <small>${c}</small></span>`;
+}).join('') + `<span class="vereda" role="listitem" style="background:#efebe1;color:var(--texto-suave);font-size:.85rem">Sin dato <small>${DATOS.veredasSinDato}</small></span>`;
+
+/* ---------- Notas ---------- */
+document.getElementById('notas').innerHTML = DATOS.notas.map(n => `<li>${n}</li>`).join('');
+
+/* ---------- Gráficos (Chart.js) ---------- */
+const graficos = [];
+function crearGraficos() {
+  if (!window.Chart) {   // sin internet: se muestran las tablas y se avisa
+    document.querySelectorAll('canvas').forEach(c => {
+      const p = document.createElement('p');
+      p.className = 'ayuda';
+      p.textContent = 'Gráfico no disponible sin conexión a internet (Chart.js). Los datos están en las tablas.';
+      c.replaceWith(p);
+    });
+    return;
+  }
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  Chart.defaults.font.size = 13;
+  Chart.defaults.color = C.texto;
+  const animar = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const base = { responsive: true, maintainAspectRatio: false, animation: animar ? { duration: 1200, easing: 'easeOutCubic' } : false };
+
+  graficos.push(new Chart(document.getElementById('gActual'), {
+    type: 'bar',
+    data: { labels: DATOS.grados, datasets: [{ label: 'Matrícula actual', data: DATOS.actual, backgroundColor: C.azul, borderRadius: 6, barPercentage: .75 }] },
+    options: { ...base, indexAxis: 'y', layout: { padding: { right: 28 } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw} estudiantes` } } },
+      scales: { x: { beginAtZero: true, grid: { color: '#eee8dc' }, ticks: { precision: 0 } }, y: { grid: { display: false } } } },
+    plugins: [etiquetasValor('x')]
+  }));
+
+  const colProy = DATOS.proyectado.map((_, g) => topSube.includes(g) ? C.verde : difs[g] < 0 ? C.ambar : C.verdeClaro);
+  graficos.push(new Chart(document.getElementById('gProyeccion'), {
+    type: 'bar',
+    data: { labels: DATOS.grados, datasets: [
+      { label: 'Actual 2026', data: DATOS.actual, backgroundColor: C.azul, borderRadius: 6 },
+      { label: 'Proyectado 2027', data: DATOS.proyectado, backgroundColor: colProy, borderRadius: 6 }
+    ] },
+    options: { ...base, layout: { padding: { top: 6 } },
+      plugins: {
+        legend: { position: 'top', labels: { usePointStyle: true, generateLabels: ch => [
+          { text: 'Actual 2026', fillStyle: C.azul, strokeStyle: C.azul, pointStyle: 'rectRounded', datasetIndex: 0 },
+          { text: 'Proyectado 2027 (mayor crecimiento)', fillStyle: C.verde, strokeStyle: C.verde, pointStyle: 'rectRounded', datasetIndex: 1 },
+          { text: 'Proyectado 2027 (disminuye)', fillStyle: C.ambar, strokeStyle: C.ambar, pointStyle: 'rectRounded', datasetIndex: 1 },
+          { text: 'Proyectado 2027 (estable o leve alza)', fillStyle: C.verdeClaro, strokeStyle: C.verdeClaro, pointStyle: 'rectRounded', datasetIndex: 1 }
+        ] }, onClick: () => {} },
+        tooltip: { callbacks: { afterBody: it => {
+          const g = it[0].dataIndex; const d = difs[g];
+          return `Diferencia: ${d > 0 ? '+' : ''}${d} · Continúan ${continuan[g]} · Nuevos ${nuevos[g]}`;
+        } } }
+      },
+      scales: { y: { beginAtZero: true, grace: '12%', grid: { color: '#eee8dc' }, ticks: { precision: 0 } }, x: { grid: { display: false } } } },
+    plugins: [etiquetasValor('y')]
+  }));
+
+  const dona = (id, labels, data, colors) => graficos.push(new Chart(document.getElementById(id), {
+    type: 'doughnut',
+    data: { labels, datasets: [{ data, backgroundColor: colors, borderColor: '#fff', borderWidth: 3 }] },
+    options: { ...base, cutout: '62%', plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw} (${pct(c.raw, suma(data))} %)` } } } },
+    plugins: [centroDona(`${suma(data)}`, 'cupos 2027')]
+  }));
+  dona('gOrigen', ['Renovación automática', 'Ficha nueva firmada', 'Por matricular'], [T.continuan, T.firmadas, T.porMatricular], [C.verde, C.ocre, C.verdeClaro]);
+  dona('gContinuidad', ['Promovidos que continúan', 'Repitentes', 'Nuevos por vincular'],
+       [T.continuan - T.repitentes, T.repitentes, T.nuevos], [C.verde, C.ambar, C.azulClaro]);
+}
+
+// Plugin: número encima/al lado de cada barra
+function etiquetasValor(eje) {
+  return { id: 'etq' + eje, afterDatasetsDraw(chart) {
+    const { ctx } = chart; ctx.save();
+    ctx.font = '600 12px ' + Chart.defaults.font.family; ctx.fillStyle = '#1f2328';
+    chart.data.datasets.forEach((ds, i) => {
+      chart.getDatasetMeta(i).data.forEach((bar, j) => {
+        const v = ds.data[j];
+        if (eje === 'x') { ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(v, bar.x + 6, bar.y); }
+        else { ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(v, bar.x, bar.y - 3); }
+      });
+    });
+    ctx.restore();
+  } };
+}
+// Plugin: texto en el centro de la dona
+function centroDona(valor, texto) {
+  return { id: 'centro', afterDraw(chart) {
+    const { ctx, chartArea: a } = chart; const x = (a.left + a.right) / 2, y = (a.top + a.bottom) / 2;
+    ctx.save(); ctx.textAlign = 'center'; ctx.fillStyle = C.azul;
+    ctx.font = '800 30px ' + Chart.defaults.font.family; ctx.fillText(valor, x, y + 4);
+    ctx.font = '600 12px ' + Chart.defaults.font.family; ctx.fillStyle = C.texto; ctx.fillText(texto, x, y + 22);
+    ctx.restore();
+  } };
+}
+
+/* ---------- Modo presentación (pantalla completa) ---------- */
+const btnP = document.getElementById('btnPresentacion');
+function actualizarBoton() {
+  const on = document.body.classList.contains('presentacion');
+  btnP.setAttribute('aria-pressed', on);
+  btnP.querySelector('span').textContent = on ? 'Salir de pantalla completa' : 'Pantalla completa';
+}
+btnP.addEventListener('click', async () => {
+  const on = !document.body.classList.contains('presentacion');
+  document.body.classList.toggle('presentacion', on);
+  try {
+    if (on && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+    if (!on && document.fullscreenElement) await document.exitFullscreen();
+  } catch { /* algunos navegadores bloquean la pantalla completa: se mantiene el modo presentación */ }
+  actualizarBoton();
+  graficos.forEach(g => g.resize());
+});
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) document.body.classList.remove('presentacion');
+  actualizarBoton();
+});
+
+/* ---------- Impresión ---------- */
+function estadoFinal() {
+  document.querySelectorAll('.contador').forEach(el => el.textContent = fmt(T[el.dataset.valor]));
+  document.querySelectorAll('.barra-mini .pista span, .progreso span').forEach(sp => { sp.style.transition = 'none'; });
+  barF.querySelector('span').style.width = `${Math.min(100, T.matriculados / T.proyectado * 100)}%`;
+  document.querySelectorAll('.barra-mini .pista span').forEach(sp => sp.style.width = sp.dataset.w);
+  graficos.forEach(g => { g.options.animation = false; g.update('none'); });
+}
+window.addEventListener('beforeprint', () => { estadoFinal(); graficos.forEach(g => g.resize()); });
+matchMedia('print').addEventListener('change', e => { if (e.matches) estadoFinal(); });
+window.addEventListener('afterprint', () => graficos.forEach(g => g.resize()));
+
+crearGraficos();
+animarContadores();
+</script>
+
+<!--
+=====================================================================
+GUÍA DE USO — cómo actualizar el tablero con un nuevo corte
+=====================================================================
+1. Abrir este archivo con cualquier editor de texto (Bloc de notas, VS Code).
+2. Buscar el bloque «const DATOS = { ... }» dentro del <script>. Es lo ÚNICO
+   que hay que cambiar; todos los totales, porcentajes, colores y textos se
+   recalculan solos al abrir la página.
+3. Campos por grado (12 valores, en orden Transición → Once):
+   - actual:     matrícula por grado del nuevo corte SIMAT
+                 (en Excel: tabla dinámica de GRADO_COD contando DOC).
+   - aprobados:  estudiantes que aprueban el grado (en grado 11 = egresados).
+   - repitentes: estudiantes que reprueban y repiten el mismo grado.
+   - retiros:    movilidad/traslado o «no existe».
+     Comprobación: actual = aprobados + repitentes + retiros en cada grado.
+   - proyectado: proyección 2027 reportada por la sede.
+     La columna «Nuevos» = proyectado − (aprobados del grado anterior +
+     repitentes del grado). Si sale negativa, la proyección de ese grado
+     es menor que los estudiantes que ya continúan: revisarla.
+4. Matrícula 2027: los estudiantes que continúan (promovidos + repitentes)
+   cuentan como matriculados automáticamente.
+   - fichasFirmadas: fichas firmadas de estudiantes NUEVOS; actualizarla a
+     medida que se firman. «Por matricular» = proyectado − continúan − fichas.
+   - margenNoContinuan: estudiantes actuales que podrían no seguir (mínimo 5).
+     Si un acudiente avisa traslado o retiro, súmelo en «retiros» del grado y
+     réstelo de «aprobados» o «repitentes».
+5. genero, etnia, eps, sangre, veredas: pares [«Etiqueta», cantidad]
+   contados en las columnas GENERO, ETNIA, EPS, TIPO DE SANGRE y BARRIO
+   del corte SIMAT. veredasSinDato = filas con BARRIO vacío.
+6. ficha: datos fijos de la sede (DANE, fecha de corte, año proyectado).
+7. notas: observaciones que aparecen en el pie; borrar las que ya no apliquen.
+8. Guardar y abrir el archivo en el navegador (doble clic).
+   - «Pantalla completa»: modo presentación para proyector 16:9.
+   - «Imprimir»: ya está configurado para A3 horizontal; en el diálogo de
+     impresión activar «Gráficos de fondo» para conservar los colores.
+   - Los gráficos usan Chart.js desde internet; sin conexión se muestran
+     solo las tablas y los indicadores.
+=====================================================================
+-->
+</body>
+</html>
