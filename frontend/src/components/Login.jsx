@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { School, Lock } from 'lucide-react';
+import { Lock } from 'lucide-react';
+import { LOGO_URL } from '../config';
 import { login } from '../services/api';
 
 const Login = ({ onLogin }) => {
@@ -27,7 +28,7 @@ const Login = ({ onLogin }) => {
     <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-xl w-full max-w-sm p-6">
         <div className="flex flex-col items-center mb-6">
-          <School className="text-indigo-600 mb-2" size={40} />
+          <img src={LOGO_URL} alt="Logo CEFIC La Estrella Îkh Tu'kh Kiwe" className="h-28 w-auto mb-3" />
           <h1 className="text-lg font-bold text-gray-800 text-center">CEFIC LA ESTRELLA ÎKH TU'KH KIWE</h1>
           <p className="text-sm text-gray-500">Dashboard de estudiantes</p>
         </div>
